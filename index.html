@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Komunitas Pecinta Buku</title>
+  <meta name="description" content="Komunitas pembaca, diskusi, acara, katalog buku, review, dan meetup." />
+  <style>
+    :root{--bg:#faf3d0;--card:#fff8e1;--accent:#b8860b;--muted:#8a7a4f}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:#111}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    header{background:linear-gradient(90deg,#000000,#000000);color:#fff;padding:28px 0}
+    header .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header h1{margin:0;font-size:22px}
+    nav a{color:#e6eefc;margin-left:14px;text-decoration:none;font-weight:600}
+    .hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:28px 0}
+    .hero .intro{flex:1;min-width:260px}
+    .hero .actions{display:flex;gap:10px;margin-top:12px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.18)}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .list{list-style:none;padding:0;margin:0}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+    footer{padding:20px;text-align:center;color:var(--muted)}
+    .toggle{cursor:pointer;padding:8px;border-radius:8px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    .searchbar{display:flex;gap:8px}
+    .rating{display:inline-flex;gap:4px;align-items:center}
+    .member-list{display:flex;flex-wrap:wrap;gap:8px}
+    .member{padding:8px 10px;border-radius:999px;border:1px solid #eee;background:#fbfdff}
+    .dark{background:#0b1220;color:#e6eefc}
+  </style>
+</head>
+<body id="page">
+  <header>
+    <div class="container top">
+      <h1>Komunitas Pecinta Buku</h1>
+      <div>
+        <nav>
+          <a href="#beranda">Beranda</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#acara">Acara</a>
+          <a href="#blog">Blog</a>
+          <a href="#anggota">Anggota</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="toggle" id="themeToggle" title="Toggle dark mode">🌓</button>
+        <button class="btn" id="openRegister">Daftar</button>
+      </div>
+    </div>
+    <div class="container hero">
+      <div class="intro">
+        <h2 style="margin:0 0 8px 0">Tempat berkumpul pembaca. Diskusi. Review. Meetup.</h2>
+        <p style="margin:0;color:var(--muted)">Gabung, temukan rekomendasi, dan ikuti acara baca bersama.</p>
+        <div class="actions">
+          <button class="btn" id="openCatalog">Telusuri Katalog</button>
+          <button class="btn ghost" id="openEvents">Lihat Acara</button>
+        </div>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <div class="card">
+          <h3 style="margin-top:0">Pencarian Cepat</h3>
+          <div class="searchbar">
+            <input id="searchInput" placeholder="Cari judul, penulis, atau tag" />
+            <select id="filterGenre" style="width:150px">
+              <option value="">Semua genre</option>
+              <option>Fiksi</option>
+              <option>Nonfiksi</option>
+              <option>Sastra</option>
+              <option>Pengembangan Diri</option>
+            </select>
+            <button class="btn" id="searchBtn">Cari</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:18px">
+    <section id="katalog" class="card">
+      <h3>Katalog Buku</h3>
+      <p style="color:var(--muted);margin-top:6px">Klik judul untuk melihat detail. Data disimpan sementara di browser.</p>
+      <div style="margin-top:12px">
+        <div id="bookList" class="grid"></div>
+      </div>
+      <div style="margin-top:12px" class="card">
+        <h4>Tambah Buku Baru</h4>
+        <div style="display:grid;gap:8px;grid-template-columns:1fr 80px">
+          <input id="newTitle" placeholder="Judul" />
+          <input id="newAuthor" placeholder="Penulis" />
+          <input id="newGenre" placeholder="Genre" />
+          <input id="newYear" placeholder="Tahun" />
+          <button class="btn" id="addBook">Tambah</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="acara" style="margin-top:16px">
+      <div class="grid">
+        <div class="card">
+          <h3>Acara Mendatang</h3>
+          <ul id="eventList" class="list" style="margin-top:10px"></ul>
+          <div style="margin-top:10px">
+            <h4>Tambah Acara</h4>
+            <input id="eventTitle" placeholder="Judul acara" />
+            <input id="eventDate" type="date" />
+            <input id="eventLocation" placeholder="Lokasi" />
+            <button class="btn" id="addEvent">Tambah Acara</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Anggota Aktif</h3>
+          <div id="members" class="member-list" style="margin-top:10px"></div>
+          <div style="margin-top:10px">
+            <h4>Daftar Anggota</h4>
+            <input id="memberName" placeholder="Nama" />
+            <button class="btn" id="addMember">Tambah</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Newsletter</h3>
+          <p style="color:var(--muted)">Dapatkan info acara dan rekomendasi.</p>
+          <input id="newsletterEmail" placeholder="Email Anda" />
+          <button class="btn" id="subscribe">Berlangganan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" style="margin-top:16px" class="card">
+      <h3>Blog & Review</h3>
+      <div id="posts" style="display:grid;gap:12px;margin-top:10px"></div>
+      <div style="margin-top:12px">
+        <h4>Tulis Review</h4>
+        <input id="postTitle" placeholder="Judul review" />
+        <textarea id="postContent" rows="4" placeholder="Isi review"></textarea>
+        <button class="btn" id="addPost">Publikasikan</button>
+      </div>
+    </section>
+
+    <section id="anggota" style="margin-top:16px" class="card">
+      <h3>Daftar Anggota</h3>
+      <div id="memberTable" style="margin-top:10px"></div>
+    </section>
+
+    <section id="kontak" style="margin-top:16px" class="card">
+      <h3>Kontak & Lokasi</h3>
+      <p style="color:var(--muted)">Email akan membuka aplikasi email Anda. Lokasi hanya contoh.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <input id="contactName" placeholder="Nama" />
+          <input id="contactEmail" placeholder="Email" />
+          <textarea id="contactMsg" rows="3" placeholder="Pesan"></textarea>
+          <button class="btn" id="sendContact">Kirim</button>
+        </div>
+        <div style="flex:1;min-width:260px" class="card">
+          <h4>Lokasi Meetup</h4>
+          <div style="height:180px;background:#eef2ff;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)">Peta placeholder</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Komunitas Pecinta Buku • Ikuti kami di Instagram @komunitasbuku</p>
+      <p style="margin-top:6px;color:var(--muted)">Hak cipta © 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    // Data default
+    const defaultBooks = [
+      {id:1,title:'Laut Bercerita',author:'Leila S. Chudori',genre:'Sastra',year:2019,rating:4.5},
+      {id:2,title:'Atomic Habits',author:'James Clear',genre:'Pengembangan Diri',year:2018,rating:4.6},
+      {id:3,title:'Filosofi Teras',author:'Henry Manampiring',genre:'Filsafat',year:2019,rating:4.2}
+    ]
+
+    // Helpers
+    function storage(key, data){if(data===undefined) return JSON.parse(localStorage.getItem(key)||'null'); localStorage.setItem(key,JSON.stringify(data));}
+    function uid(){return Date.now()+Math.floor(Math.random()*999)}
+
+    // Init
+    if(!storage('books')) storage('books', defaultBooks)
+    if(!storage('events')) storage('events', [])
+    if(!storage('members')) storage('members', [{id:uid(),name:'Admin'}])
+    if(!storage('posts')) storage('posts', [])
+
+    // Render functions
+    function renderBooks(list){const container=document.getElementById('bookList');container.innerHTML='';list.forEach(b=>{const el=document.createElement('div');el.className='card';el.innerHTML=`<h4 style="margin:0">${b.title}</h4><p style="margin:6px 0;color:${b.author?'#333':'#999'}">${b.author||''} • ${b.year||''}</p><div class="rating">${'★'.repeat(Math.round(b.rating||0))}${'☆'.repeat(5-Math.round(b.rating||0))}</div><p style="margin-top:8px"><button class="btn" onclick="viewBook(${b.id})">Detail</button> <button onclick="rateBook(${b.id})" class="btn ghost">Beri Nilai</button></p>`;container.appendChild(el)})}
+
+    function renderEvents(){const list=storage('events')||[];const el=document.getElementById('eventList');el.innerHTML='';if(!list.length)el.innerHTML='<li style="color:var(--muted)">Tidak ada acara.</li>';else list.forEach(e=>{const li=document.createElement('li');li.innerHTML=`<strong>${e.title}</strong> — ${e.date} • ${e.location} <button onclick="removeEvent(${e.id})" style="margin-left:8px">Hapus</button>`;el.appendChild(li)})}
+
+    function renderMembers(){const list=storage('members')||[];const el=document.getElementById('members');el.innerHTML='';list.forEach(m=>{const d=document.createElement('div');d.className='member';d.textContent=m.name;el.appendChild(d)})
+      const table=document.getElementById('memberTable');table.innerHTML='';list.forEach(m=>{const r=document.createElement('div');r.textContent=`${m.name}`;table.appendChild(r)})}
+
+    function renderPosts(){const posts=storage('posts')||[];const el=document.getElementById('posts');el.innerHTML='';if(!posts.length) el.innerHTML='<p style="color:var(--muted)">Belum ada review.</p>';posts.slice().reverse().forEach(p=>{const card=document.createElement('div');card.className='card';card.innerHTML=`<h4 style="margin:0">${p.title}</h4><p style="color:var(--muted);margin-top:6px">oleh ${p.author||'Anonim'}</p><p style="margin-top:8px">${p.content}</p>`;el.appendChild(card)})}
+
+    // Actions
+    document.getElementById('addBook').addEventListener('click',()=>{
+      const t=document.getElementById('newTitle').value.trim();
+      const a=document.getElementById('newAuthor').value.trim();
+      const g=document.getElementById('newGenre').value.trim();
+      const y=document.getElementById('newYear').value.trim();
+      if(!t){alert('Isi judul');return}
+      const books=storage('books')||[];books.push({id:uid(),title:t,author:a,genre:g,year:y,rating:0});storage('books',books);renderBooks(books);
+      document.getElementById('newTitle').value='';document.getElementById('newAuthor').value='';
+    })
+
+    document.getElementById('searchBtn').addEventListener('click',()=>{const q=document.getElementById('searchInput').value.toLowerCase();const g=document.getElementById('filterGenre').value;let books=storage('books')||[];if(q) books=books.filter(b=>`${b.title} ${b.author} ${b.genre}`.toLowerCase().includes(q));if(g) books=books.filter(b=>b.genre===g);renderBooks(books)})
+
+    document.getElementById('addEvent').addEventListener('click',()=>{const t=document.getElementById('eventTitle').value;const d=document.getElementById('eventDate').value;const l=document.getElementById('eventLocation').value; if(!t||!d){alert('Isi judul dan tanggal');return}const events=storage('events')||[];events.push({id:uid(),title:t,date:d,location:l});storage('events',events);renderEvents();document.getElementById('eventTitle').value='';})
+
+    document.getElementById('addMember').addEventListener('click',()=>{const n=document.getElementById('memberName').value.trim();if(!n){alert('Isi nama');return}const members=storage('members')||[];members.push({id:uid(),name:n});storage('members',members);renderMembers();document.getElementById('memberName').value='';})
+
+    document.getElementById('subscribe').addEventListener('click',()=>{const e=document.getElementById('newsletterEmail').value; if(!e){alert('Isi email');return}alert('Terima kasih. Email tersimpan di local browser.')})
+
+    document.getElementById('addPost').addEventListener('click',()=>{const t=document.getElementById('postTitle').value.trim();const c=document.getElementById('postContent').value.trim();if(!t||!c){alert('Isi judul dan isi');return}const posts=storage('posts')||[];posts.push({id:uid(),title:t,content:c,author:'Member'});storage('posts',posts);renderPosts();document.getElementById('postTitle').value='';document.getElementById('postContent').value='';})
+
+    // Small utilities
+    function viewBook(id){const books=storage('books')||[];const b=books.find(x=>x.id===id);if(!b) return;alert(`${b.title}
+Penulis: ${b.author}
+Genre: ${b.genre}
+Tahun: ${b.year}
+Rating: ${b.rating||0}`)}
+    function rateBook(id){const r=prompt('Berikan nilai 1-5');const n=parseFloat(r);if(!n||n<1||n>5){alert('Nilai tidak valid');return}const books=storage('books')||[];const b=books.find(x=>x.id===id);b.rating=((b.rating||0)+n)/2;storage('books',books);renderBooks(books)}
+
+    function removeEvent(id){let ev=storage('events')||[];ev=ev.filter(e=>e.id!==id);storage('events',ev);renderEvents()}
+
+    // Register modal simulation
+    document.getElementById('openRegister').addEventListener('click',()=>{
+      const name=prompt('Nama Anda untuk daftar'); if(!name) return; const members=storage('members')||[];members.push({id:uid(),name});storage('members',members);renderMembers();alert('Terima kasih, pendaftaran berhasil (disimpan di browser).')
+    })
+
+    // Theme toggle
+    const page=document.getElementById('page');const themeToggle=document.getElementById('themeToggle');themeToggle.addEventListener('click',()=>{page.classList.toggle('dark');})
+
+    // Contact
+    document.getElementById('sendContact').addEventListener('click',()=>{const n=document.getElementById('contactName').value;const e=document.getElementById('contactEmail').value;const m=document.getElementById('contactMsg').value;if(!n||!e||!m){alert('Lengkapi form');return}location.href=`mailto:komunitasbuku@example.com?subject=Pesan dari ${encodeURIComponent(n)}&body=${encodeURIComponent(m)}`})
+
+    // Initial render
+    renderBooks(storage('books')||[]);renderEvents();renderMembers();renderPosts();
+
+    // Expose some helpers to global so buttons in HTML can call
+    window.viewBook=viewBook;window.rateBook=rateBook;window.removeEvent=removeEvent
+  </script>
+</body>
+</html>
